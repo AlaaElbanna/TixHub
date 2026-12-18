@@ -34,8 +34,16 @@ cd web
 npm start
 ```
 
-Then open http://localhost:4200. The development settings create a first administrator;
-its email and password are in `src/TixHub.Api/appsettings.Development.json`.
+Then open http://localhost:4200. The first administrator is created at start-up. Its email
+is in `src/TixHub.Api/appsettings.Development.json`; its password is not in the repository.
+Set it once on your machine, before the first start (it is kept in your user profile, not in the project):
+
+```
+dotnet user-secrets set "Identity:Admin:Password" "<a password of your choice>" --project src/TixHub.Api
+```
+
+The password needs 8 or more characters with upper and lower case letters and a digit. Without it,
+no administrator is created and the API logs a warning.
 
 ## Test
 
