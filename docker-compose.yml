@@ -1,0 +1,12 @@
+# The message broker. Run "docker compose up -d", then start the API with
+# Messaging__Transport=RabbitMq. The management page is at http://localhost:15672 (guest/guest).
+services:
+  rabbitmq:
+    image: rabbitmq:4-management
+    ports:
+      - "127.0.0.1:5672:5672"
+      - "127.0.0.1:15672:15672"
+    volumes:
+      - rabbitmq:/var/lib/rabbitmq
+volumes:
+  rabbitmq:
