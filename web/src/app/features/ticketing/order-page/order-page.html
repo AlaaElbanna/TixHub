@@ -1,0 +1,53 @@
+@if (error(); as message) {
+  <div class="form-error" role="alert">{{ message }}</div>
+}
+
+@if (order(); as o) {
+  <h1 class="title">{{ o.eventTitle }}</h1>
+  <p>Order status: <strong>{{ o.status }}</strong></p>
+
+  @for (seat of o.seats; track seat.seatId) {
+    <p>Seat {{ seat.label }}: {{ seat.price | currency: o.currency : 'code' }}</p>
+  }
+  <p><strong>Total {{ o.total | currency: o.currency : 'code' }}</strong></p>
+
+  @if (o.status === 'PendingPayment') {
+    @if (working()) {
+      <p class="notice" role="status">Your payment is being processed. You can stay on this page.</p>
+    } @else if (left(); as time) {
+      <p class="notice" role="timer">Your seats are held for {{ time }}</p>
+      <div class="row">
+        <button mat-flat-button type="button" [disabled]="busy()" (click)="pay()">Pay now</button>
+        <button mat-stroked-button type="button" [disabled]="busy()" (click)="release()">Release the seats</button>
+      </div>
+    } @else {
+      <p class="notice">The reservation has ended.</p>
+    }
+  } @else if (o.status === 'Confirmed') {
+    <p class="notice">Thank you. Your tickets are ready.</p>
+    <a mat-flat-button routerLink="/tickets">See my tickets</a>
+    <button mat-stroked-button type="button" (click)="downloadPdf()">Download as PDF</button>
+    @if (confirmingCancel()) {
+      <p class="notice">You get back 90% of what you paid. This cannot be undone.</p>
+      <button mat-flat-button type="button" [disabled]="busy()" (click)="cancel()">Yes, cancel the order</button>
+      <button mat-stroked-button type="button" (click)="confirmingCancel.set(false)">Keep it</button>
+    } @else {
+      <button mat-button type="button" (click)="confirmingCancel.set(true)">Cancel the order</button>
+    }
+  } @else if (o.status === 'Cancelled') {
+    <p class="notice">
+      This order was cancelled.
+      @if (o.refundAmount !== null) {
+        Refund: {{ o.refundAmount | currency: o.currency : 'code' }} ({{ o.refundStatus === 'Succeeded' ? 'done' : o.refundStatus === 'Failed' ? 'needs attention' : 'in progress' }}).
+      }
+    </p>
+  } @else if (o.payment === 'Refunded') {
+    <p class="notice">{{ o.paymentReason }}</p>
+  } @else {
+    <p class="notice">This order is {{ o.status.toLowerCase() }}.</p>
+  }
+
+  @if (o.paymentReason && o.paymentReason !== error() && o.status === 'PendingPayment' && !working()) {
+    <p class="form-error">{{ o.paymentReason }}</p>
+  }
+}

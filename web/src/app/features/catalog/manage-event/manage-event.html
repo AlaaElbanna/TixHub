@@ -1,0 +1,85 @@
+@if (error(); as message) {
+  <div class="form-error sticky" role="alert">{{ message }}</div>
+}
+
+@if (event(); as e) {
+  <h1 class="title">{{ e.title }} <small>({{ e.state }})</small></h1>
+  @if (e.state !== 'Draft' && e.state !== 'Cancelled') {
+    <p><a [routerLink]="['/events', e.id]">See the public page</a></p>
+  }
+
+  <h2 class="subtitle">Details</h2>
+  @if (salesOpened()) {
+    <p class="notice">
+      Sales are open. You can still change the details and times, but a new start must be at least 48 hours
+      away, and everyone who has bought is emailed the new time. Prices, categories and seats are locked.
+    </p>
+  }
+  <div class="stack">
+    <mat-form-field><mat-label>Title</mat-label><input matInput [(ngModel)]="details.title" /></mat-form-field>
+    <mat-form-field><mat-label>Description</mat-label><textarea matInput rows="3" [(ngModel)]="details.description"></textarea></mat-form-field>
+    <mat-form-field><mat-label>Category</mat-label><input matInput [(ngModel)]="details.category" /></mat-form-field>
+    <mat-form-field><mat-label>Starts</mat-label><input matInput type="datetime-local" [(ngModel)]="details.startsAt" /></mat-form-field>
+    <mat-form-field><mat-label>Ends</mat-label><input matInput type="datetime-local" [(ngModel)]="details.endsAt" /></mat-form-field>
+    <button mat-flat-button type="button" [disabled]="busy() || !detailsEditable()" (click)="saveDetails()">Save details</button>
+  </div>
+
+  <h2 class="subtitle">Ticket categories</h2>
+  @for (category of categories(); track category) {
+    <div class="row">
+      <mat-form-field><mat-label>Name</mat-label><input matInput [(ngModel)]="category.name" /></mat-form-field>
+      <mat-form-field><mat-label>Price</mat-label><input matInput type="number" step="0.01" [(ngModel)]="category.price" /></mat-form-field>
+      <mat-form-field><mat-label>Early-bird price</mat-label><input matInput type="number" step="0.01" [(ngModel)]="category.earlyBirdPrice" /></mat-form-field>
+      <button mat-button type="button" [disabled]="!editable()" (click)="removeCategory(category)">Remove</button>
+    </div>
+  }
+  <button mat-stroked-button type="button" [disabled]="!editable()" (click)="addCategory()">Add category</button>
+
+  <h3>Rows</h3>
+  @for (row of rows(); track row) {
+    <div class="row">
+      <span class="seat-label">Section {{ row.section }}, row {{ row.row }}</span>
+      <mat-form-field>
+        <mat-label>Category</mat-label>
+        <mat-select [(ngModel)]="row.category">
+          <mat-option [value]="null">None</mat-option>
+          @for (category of categories(); track category) {
+            <mat-option [value]="category">{{ category.name || '(no name)' }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+    </div>
+  } @empty {
+    <p>The venue has no seats yet. <a [routerLink]="['/organizer/venues', e.venueId]">Set its layout</a>.</p>
+  }
+  <div class="row">
+    <mat-form-field><mat-label>Early bird ends</mat-label><input matInput type="datetime-local" [(ngModel)]="earlyBirdEndsAt" /></mat-form-field>
+    <button mat-flat-button type="button" [disabled]="busy() || !editable()" (click)="saveCategories()">Save categories</button>
+  </div>
+
+  <h2 class="subtitle">Sales</h2>
+  <div class="row">
+    <mat-form-field><mat-label>Sales open</mat-label><input matInput type="datetime-local" [(ngModel)]="salesOpenAt" /></mat-form-field>
+    <button mat-flat-button type="button" [disabled]="busy() || !editable()" (click)="setSalesOpening()">
+      {{ e.state === 'Draft' ? 'Publish' : 'Change opening time' }}
+    </button>
+  </div>
+
+  <h2 class="subtitle">Gate staff</h2>
+  @for (member of staff(); track member.userId) {
+    <div class="row">
+      <span>{{ member.fullName }} ({{ member.email }})</span>
+      <button mat-button type="button" (click)="unassign(member)">Remove</button>
+    </div>
+  } @empty {
+    <p>No gate staff assigned.</p>
+  }
+  <div class="row">
+    <mat-form-field><mat-label>Email</mat-label><input matInput type="email" [(ngModel)]="gateEmail" /></mat-form-field>
+    <button mat-stroked-button type="button" [disabled]="busy() || !gateEmail" (click)="assign()">Assign</button>
+  </div>
+
+  @if (e.state !== 'Completed' && e.state !== 'Cancelled') {
+    <p><button mat-stroked-button type="button" [disabled]="busy()" (click)="cancelEvent()">Cancel event</button></p>
+  }
+}

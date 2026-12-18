@@ -1,0 +1,39 @@
+@if (venue(); as v) {
+  <h1 class="title">{{ v.name }}: seat layout</h1>
+  <p>{{ seatCount() }} of {{ v.capacity }} seats</p>
+}
+
+@if (error(); as message) {
+  <div class="form-error" role="alert">
+    {{ message }}
+    <button mat-button type="button" (click)="load(venueId())">Reload</button>
+  </div>
+}
+
+@for (section of sections(); track section; let s = $index) {
+  <fieldset class="block">
+    <legend>Section</legend>
+    <div class="row">
+      <mat-form-field><mat-label>Section name</mat-label><input matInput [(ngModel)]="section.name" /></mat-form-field>
+      <button mat-button type="button" (click)="removeSection(s)">Remove section</button>
+    </div>
+    @for (row of section.rows; track row; let r = $index) {
+      <div class="row">
+        <mat-form-field><mat-label>Row</mat-label><input matInput [(ngModel)]="row.name" /></mat-form-field>
+        <mat-form-field>
+          <mat-label>Seats</mat-label>
+          <input matInput type="number" min="1" max="500" [(ngModel)]="row.seats" />
+        </mat-form-field>
+        <button mat-button type="button" (click)="removeRow(section, r)">Remove row</button>
+      </div>
+    }
+    <button mat-stroked-button type="button" (click)="addRow(section)">Add row</button>
+  </fieldset>
+}
+
+@if (venue()) {
+  <div class="row">
+    <button mat-stroked-button type="button" (click)="addSection()">Add section</button>
+    <button mat-flat-button type="button" [disabled]="busy()" (click)="save()">Save layout</button>
+  </div>
+}

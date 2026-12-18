@@ -1,0 +1,57 @@
+<h1 class="title">Users</h1>
+
+<form [formGroup]="form" (ngSubmit)="search()" class="search">
+  <mat-form-field class="grow">
+    <mat-label>Search by email</mat-label>
+    <input matInput formControlName="email" placeholder="part of the email" />
+    @if (form.controls.email.hasError('required') || form.controls.email.hasError('minlength')) {
+      <mat-error>Type at least 2 characters.</mat-error>
+    } @else if (form.controls.email.hasError('server')) {
+      <mat-error>{{ form.controls.email.getError('server') }}</mat-error>
+    }
+  </mat-form-field>
+  <button mat-flat-button type="submit" [disabled]="busy()">Search</button>
+</form>
+
+@if (error(); as message) {
+  <div class="form-error" role="alert">{{ message }}</div>
+}
+
+@if (users(); as list) {
+  @if (list.length === 0) {
+    <p>No users found.</p>
+  } @else {
+    <table mat-table [dataSource]="list">
+      <ng-container matColumnDef="name">
+        <th mat-header-cell *matHeaderCellDef>Name</th>
+        <td mat-cell *matCellDef="let user">{{ user.fullName }}</td>
+      </ng-container>
+      <ng-container matColumnDef="email">
+        <th mat-header-cell *matHeaderCellDef>Email</th>
+        <td mat-cell *matCellDef="let user">{{ user.email }}</td>
+      </ng-container>
+      <ng-container matColumnDef="roles">
+        <th mat-header-cell *matHeaderCellDef>Roles</th>
+        <td mat-cell *matCellDef="let user">
+          <mat-chip-set>
+            @for (role of user.roles; track role) {
+              <mat-chip>{{ role }}</mat-chip>
+            }
+          </mat-chip-set>
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef>Grant</th>
+        <td mat-cell *matCellDef="let user" class="actions">
+          @for (role of grantable; track role) {
+            <button mat-stroked-button type="button" [disabled]="busy() || user.roles.includes(role)" (click)="grant(user, role)">
+              {{ role }}
+            </button>
+          }
+        </td>
+      </ng-container>
+      <tr mat-header-row *matHeaderRowDef="columns"></tr>
+      <tr mat-row *matRowDef="let row; columns: columns"></tr>
+    </table>
+  }
+}

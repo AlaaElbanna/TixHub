@@ -1,0 +1,71 @@
+@if (error(); as message) {
+  <div class="form-error" role="alert">{{ message }}</div>
+}
+
+@if (event(); as e) {
+  <h1 class="title">{{ e.title }}</h1>
+  <p>{{ e.startsAt | date: 'medium' }} · {{ e.venue }}, {{ e.address }}, {{ e.city }} · {{ e.category }}</p>
+  <p>{{ e.description }}</p>
+
+  @if (countdown(); as left) {
+    <p class="notice" role="timer">Sales open in {{ left }} ({{ e.salesOpenAt | date: 'medium' }})</p>
+  } @else if (e.state === 'Completed') {
+    <p class="notice">This event has ended.</p>
+  } @else if (e.state === 'SoldOut') {
+    <p class="notice">Sold out.</p>
+    @if (auth.isSignedIn()) {
+      <app-waitlist [eventId]="e.id" />
+    } @else {
+      <a mat-flat-button routerLink="/login" [queryParams]="{ returnUrl: '/events/' + e.id }">Log in to join the waitlist</a>
+    }
+  } @else {
+    <p class="notice">Sales are open.</p>
+  }
+
+  <h2 class="subtitle">Tickets</h2>
+  <div class="row">
+    @for (category of e.categories; track category.id) {
+      <mat-card appearance="outlined" class="item">
+        <mat-card-header>
+          <mat-card-title>{{ category.name }}</mat-card-title>
+          <mat-card-subtitle>{{ category.currentPrice | currency: e.currency : 'code' }}</mat-card-subtitle>
+        </mat-card-header>
+        @if (category.currentPrice < category.price) {
+          <mat-card-content>Early bird until {{ category.earlyBirdEndsAt | date: 'medium' }}</mat-card-content>
+        }
+      </mat-card>
+    }
+  </div>
+}
+
+@if (map(); as seatMap) {
+  <h2 class="subtitle">Seat map</h2>
+  @for (section of seatMap.sections; track section.name) {
+    <h3>Section {{ section.name }}</h3>
+    @for (row of section.rows; track row.name) {
+      <div class="seat-row">
+        <span class="seat-label">{{ row.name }} · {{ categoryName(row.categoryId) }}</span>
+        @for (seat of row.seats; track seat.id) {
+          <button type="button" class="seat" [class.taken]="!seat.available" [class.chosen]="selected().includes(seat.id)"
+            [disabled]="!seat.available || !event()?.salesOpen" [attr.aria-pressed]="selected().includes(seat.id)"
+            [attr.aria-label]="'Seat ' + seat.number + (seat.available ? '' : ', unavailable')" (click)="toggle(seat.id)">
+            {{ seat.number }}
+          </button>
+        }
+      </div>
+    }
+  }
+}
+
+@if (event()?.salesOpen) {
+  <div class="row reserve-bar">
+    @if (auth.isSignedIn()) {
+      <button mat-flat-button type="button" [disabled]="selected().length === 0 || reserving()" (click)="reserve()">
+        Reserve {{ selected().length }} seat(s)
+      </button>
+      <span>Choose up to 6 seats. You then have 10 minutes to pay.</span>
+    } @else {
+      <a mat-flat-button routerLink="/login" [queryParams]="{ returnUrl: '/events/' + eventId() }">Log in to reserve</a>
+    }
+  </div>
+}

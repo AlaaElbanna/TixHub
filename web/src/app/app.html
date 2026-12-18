@@ -1,0 +1,27 @@
+<mat-toolbar class="toolbar">
+  <a routerLink="/" class="brand">TixHub</a>
+  <span class="spacer"></span>
+  @if (auth.user(); as user) {
+    @if (auth.hasRole(Roles.Administrator)) {
+      <a mat-button routerLink="/admin/users" routerLinkActive="active">Users</a>
+    }
+    @if (auth.hasRole(Roles.Organizer)) {
+      <a mat-button routerLink="/organizer/venues" routerLinkActive="active">Venues</a>
+      <a mat-button routerLink="/organizer/events" routerLinkActive="active">My events</a>
+    }
+    @if (auth.hasRole(Roles.GateStaff)) {
+      <a mat-button routerLink="/gate" routerLinkActive="active">Gate</a>
+    }
+    <a mat-button routerLink="/orders" routerLinkActive="active">My orders</a>
+    <a mat-button routerLink="/tickets" routerLinkActive="active">My tickets</a>
+    <a mat-button routerLink="/account" class="who">{{ user.name }}</a>
+    <button mat-stroked-button type="button" (click)="logout()">Log out</button>
+  } @else {
+    <a mat-button routerLink="/login" routerLinkActive="active">Log in</a>
+    <a mat-flat-button routerLink="/register">Register</a>
+  }
+</mat-toolbar>
+
+<main class="page">
+  <router-outlet />
+</main>

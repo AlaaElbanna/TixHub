@@ -1,0 +1,30 @@
+.toolbar {
+  gap: 8px;
+  background: var(--mat-sys-surface-container);
+}
+
+.brand {
+  font: var(--mat-sys-title-large);
+  color: var(--mat-sys-primary);
+  text-decoration: none;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.who {
+  font: var(--mat-sys-body-medium);
+  color: var(--mat-sys-on-surface-variant);
+  margin-inline: 8px;
+}
+
+.active {
+  background: var(--mat-sys-secondary-container);
+}
+
+.page {
+  max-width: 960px;
+  margin: 32px auto;
+  padding: 0 16px;
+}

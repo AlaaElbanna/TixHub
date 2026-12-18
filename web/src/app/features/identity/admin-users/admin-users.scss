@@ -1,0 +1,19 @@
+.title {
+  font: var(--mat-sys-headline-small);
+}
+
+.search {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+}
+
+.grow {
+  flex: 1;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  padding-block: 8px;
+}

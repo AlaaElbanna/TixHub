@@ -1,0 +1,41 @@
+<h1 class="title">My events</h1>
+
+@if (error(); as message) {
+  <div class="form-error" role="alert">{{ message }}</div>
+}
+
+@for (event of events(); track event.id) {
+  <mat-card appearance="outlined" class="item">
+    <mat-card-header>
+      <mat-card-title><a [routerLink]="['/organizer/events', event.id]">{{ event.title }}</a></mat-card-title>
+      <mat-card-subtitle>{{ event.startsAt | date: 'medium' }} · {{ event.state }}</mat-card-subtitle>
+      <a mat-button [routerLink]="['/organizer/events', event.id, 'sales']">Sales</a>
+      @if (event.state === 'OnSale' || event.state === 'SoldOut' || event.state === 'Completed') {
+        <a mat-button [routerLink]="['/organizer/events', event.id, 'attendance']">Attendance</a>
+      }
+      @if (event.state === 'Cancelled') {
+        <a mat-button [routerLink]="['/organizer/events', event.id, 'cancellation']">Refunds</a>
+      }
+    </mat-card-header>
+  </mat-card>
+} @empty {
+  <p>No events yet.</p>
+}
+
+<h2 class="subtitle">Create an event</h2>
+<form [formGroup]="form" (ngSubmit)="create()" class="stack">
+  <mat-form-field>
+    <mat-label>Venue</mat-label>
+    <mat-select formControlName="venueId">
+      @for (venue of venues(); track venue.id) {
+        <mat-option [value]="venue.id">{{ venue.name }}, {{ venue.city }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+  <mat-form-field><mat-label>Title</mat-label><input matInput formControlName="title" /></mat-form-field>
+  <mat-form-field><mat-label>Description</mat-label><textarea matInput rows="3" formControlName="description"></textarea></mat-form-field>
+  <mat-form-field><mat-label>Category</mat-label><input matInput formControlName="category" /></mat-form-field>
+  <mat-form-field><mat-label>Starts</mat-label><input matInput type="datetime-local" formControlName="startsAt" /></mat-form-field>
+  <mat-form-field><mat-label>Ends</mat-label><input matInput type="datetime-local" formControlName="endsAt" /></mat-form-field>
+  <button mat-flat-button type="submit">Create event</button>
+</form>
