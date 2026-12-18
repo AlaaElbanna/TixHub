@@ -34,3 +34,20 @@ export function toLocalInput(iso: string | null): string {
   const date = new Date(iso);
   return new Date(date.getTime() - date.getTimezoneOffset() * 60_000).toISOString().slice(0, 16);
 }
+
+const covers = [
+  ['#5b21b6', '#db2777'],
+  ['#0e7490', '#2563eb'],
+  ['#b45309', '#dc2626'],
+  ['#047857', '#0e7490'],
+  ['#be185d', '#7c3aed'],
+  ['#1d4ed8', '#7c3aed'],
+];
+
+/** A stable gradient for a category, so the same category always looks the same. */
+export function coverStyle(category: string): string {
+  let h = 0;
+  for (const c of category) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  const [a, b] = covers[h % covers.length];
+  return `linear-gradient(135deg, ${a}, ${b})`;
+}

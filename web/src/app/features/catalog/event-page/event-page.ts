@@ -9,7 +9,7 @@ import { TicketingService } from '../../ticketing/ticketing.service';
 import { toProblem } from '../../../core/errors/problem';
 import { EventDetails, SeatMap } from '../catalog.models';
 import { CatalogService } from '../catalog.service';
-import { problemMessage } from '../catalog.util';
+import { coverStyle, problemMessage } from '../catalog.util';
 
 /** US-4.2 and US-4.3: an event's details, prices and seat map. */
 @Component({
@@ -22,6 +22,7 @@ export class EventPage {
   private readonly ticketing = inject(TicketingService);
   private readonly router = inject(Router);
   protected readonly auth = inject(AuthService);
+  protected readonly cover = coverStyle;
   protected readonly selected = signal<string[]>([]);
   protected readonly reserving = signal(false);
 

@@ -1,5 +1,5 @@
 <mat-toolbar class="toolbar">
-  <a routerLink="/" class="brand">TixHub</a>
+  <a routerLink="/" class="brand">🎟 TixHub</a>
   <span class="spacer"></span>
   @if (auth.user(); as user) {
     @if (auth.hasRole(Roles.Administrator)) {
@@ -25,3 +25,5 @@
 <main class="page">
   <router-outlet />
 </main>
+
+<footer class="footer">TixHub · Find it, book it, scan it.</footer>

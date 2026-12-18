@@ -9,7 +9,7 @@ import { RouterLink } from '@angular/router';
 import { toProblem } from '../../../core/errors/problem';
 import { EventPageResult } from '../catalog.models';
 import { CatalogService } from '../catalog.service';
-import { problemMessage, toIso } from '../catalog.util';
+import { coverStyle, problemMessage, toIso } from '../catalog.util';
 
 /** US-4.1: upcoming events, filtered by city, category and date. */
 @Component({
@@ -23,6 +23,8 @@ export class EventList {
   protected readonly form = inject(NonNullableFormBuilder).group({ city: '', category: '', from: '', to: '' });
   protected readonly result = signal<EventPageResult | null>(null);
   protected readonly error = signal<string | null>(null);
+
+  protected readonly cover = coverStyle;
 
   constructor() {
     this.load(1);

@@ -3,8 +3,11 @@
 }
 
 @if (event(); as e) {
-  <h1 class="title">{{ e.title }}</h1>
-  <p>{{ e.startsAt | date: 'medium' }} · {{ e.venue }}, {{ e.address }}, {{ e.city }} · {{ e.category }}</p>
+  <section class="cover-banner" [style.background]="cover(e.category)">
+    <span class="pill">{{ e.category }}</span>
+    <h1>{{ e.title }}</h1>
+    <p>{{ e.startsAt | date: 'EEEE d MMMM y, h:mm a' }} · {{ e.venue }}, {{ e.address }}, {{ e.city }}</p>
+  </section>
   <p>{{ e.description }}</p>
 
   @if (countdown(); as left) {

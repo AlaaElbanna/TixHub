@@ -1,6 +1,9 @@
-<h1 class="title">Upcoming events</h1>
+<section class="hero">
+  <h1>Find your next event</h1>
+  <p>Concerts, matches, conferences and more. Pick your seat and go.</p>
+</section>
 
-<form [formGroup]="form" (ngSubmit)="load(1)" class="row">
+<form [formGroup]="form" (ngSubmit)="load(1)" class="row panel">
   <mat-form-field><mat-label>City</mat-label><input matInput formControlName="city" /></mat-form-field>
   <mat-form-field><mat-label>Category</mat-label><input matInput formControlName="category" /></mat-form-field>
   <mat-form-field><mat-label>From</mat-label><input matInput type="date" formControlName="from" /></mat-form-field>
@@ -13,17 +16,20 @@
 }
 
 @if (result(); as page) {
-  @for (event of page.events; track event.id) {
-    <mat-card appearance="outlined" class="item">
-      <mat-card-header>
-        <mat-card-title><a [routerLink]="['/events', event.id]">{{ event.title }}</a></mat-card-title>
-        <mat-card-subtitle>
-          {{ event.startsAt | date: 'medium' }} · {{ event.venue }}, {{ event.city }} · {{ event.category }}
-        </mat-card-subtitle>
-      </mat-card-header>
-    </mat-card>
-  } @empty {
-    <p>No events found.</p>
+  <div class="event-grid">
+    @for (event of page.events; track event.id) {
+      <a class="event-card" [routerLink]="['/events', event.id]">
+        <div class="cover" [style.background]="cover(event.category)"><span class="pill">{{ event.category }}</span></div>
+        <div class="body">
+          <h2>{{ event.title }}</h2>
+          <span class="meta">{{ event.startsAt | date: 'EEE d MMM, h:mm a' }}</span>
+          <span class="meta">{{ event.venue }}, {{ event.city }}</span>
+        </div>
+      </a>
+    }
+  </div>
+  @if (page.events.length === 0) {
+    <p class="empty">No events found. Try other dates or another city.</p>
   }
 
   @if (page.total > page.pageSize) {
