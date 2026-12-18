@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\BuildingBlocks\TixHub.BuildingBlocks\TixHub.BuildingBlocks.csproj" />
+    <ProjectReference Include="..\..\Catalog\TixHub.Catalog.Contracts\TixHub.Catalog.Contracts.csproj" />
+    <ProjectReference Include="..\..\Identity\TixHub.Identity.Contracts\TixHub.Identity.Contracts.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="TixHub.IntegrationTests" />
+  </ItemGroup>
+
+</Project>
