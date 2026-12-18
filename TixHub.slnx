@@ -2,4 +2,38 @@
   <Folder Name="/src/">
     <Project Path="src/TixHub.Api/TixHub.Api.csproj" />
   </Folder>
+  <Folder Name="/src/BuildingBlocks/">
+    <Project Path="src/BuildingBlocks/TixHub.BuildingBlocks/TixHub.BuildingBlocks.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/" />
+  <Folder Name="/src/Modules/Identity/">
+    <Project Path="src/Modules/Identity/TixHub.Identity.Contracts/TixHub.Identity.Contracts.csproj" />
+    <Project Path="src/Modules/Identity/TixHub.Identity/TixHub.Identity.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/Catalog/">
+    <Project Path="src/Modules/Catalog/TixHub.Catalog.Contracts/TixHub.Catalog.Contracts.csproj" />
+    <Project Path="src/Modules/Catalog/TixHub.Catalog/TixHub.Catalog.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/Notifications/">
+    <Project Path="src/Modules/Notifications/TixHub.Notifications/TixHub.Notifications.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/Payments/">
+    <Project Path="src/Modules/Payments/TixHub.Payments.Contracts/TixHub.Payments.Contracts.csproj" />
+    <Project Path="src/Modules/Payments/TixHub.Payments/TixHub.Payments.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/Reporting/">
+    <Project Path="src/Modules/Reporting/TixHub.Reporting/TixHub.Reporting.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/Ticketing/">
+    <Project Path="src/Modules/Ticketing/TixHub.Ticketing.Contracts/TixHub.Ticketing.Contracts.csproj" />
+    <Project Path="src/Modules/Ticketing/TixHub.Ticketing/TixHub.Ticketing.csproj" />
+  </Folder>
+  <Folder Name="/src/Simulators/">
+    <Project Path="src/Simulators/TixHub.MessagingSimulator/TixHub.MessagingSimulator.csproj" />
+    <Project Path="src/Simulators/TixHub.PaymentSimulator/TixHub.PaymentSimulator.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/TixHub.IntegrationTests/TixHub.IntegrationTests.csproj" />
+    <Project Path="tests/TixHub.LoadTests/TixHub.LoadTests.csproj" />
+  </Folder>
 </Solution>
