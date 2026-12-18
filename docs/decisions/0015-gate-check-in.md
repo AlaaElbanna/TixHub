@@ -14,7 +14,8 @@
 | When | From 2 hours before the start until the event ends (`outside_check_in_window`) | Our own limit, not in the SRS |
 | Record | Table `TicketScans`: every attempt by an assigned staff member, with time, gate (free text, up to 60 characters), staff member, result and reason | The SRS has no gate entity |
 | Attendance | Counted from the tickets and scans when asked (organizer only) | No lag at all, so the 10-second limit is met; the web page asks every 5 seconds |
-| Camera | Not done: the staff type or paste the code | A QR reader library is more weight than this step needs |
+| Camera | The gate page can read the QR with the device camera (back camera first), using jsQR (Apache-2.0, loaded only on that page, about 27 KB compressed). Typing the code still works | One decoder gives the same result in every browser; the built-in `BarcodeDetector` is missing in most desktop browsers |
+| Camera repeats | A code is sent once while it stays in view, and again only after it was out of view for 1.5 seconds. Nothing is read while a scan waits for its answer | The camera sees one ticket many times a second, and every request is recorded as a scan attempt |
 
 ## Order of checks
 
@@ -33,3 +34,11 @@ The last step is also where a lost race is found: when the update changes 0 rows
 `CheckInTests`: admit once and name the first scan; 12 gates at the same moment admit exactly once; unknown, wrong-event,
 cancelled and cancelled-event tickets; the window; staff who are not assigned; attendance of the right organizer only;
 the gate staff event list. Load: `scan` in `tests/TixHub.LoadTests` (NFR-10, see `docs/load-tests.md`).
+
+## Camera notes
+
+- The browser allows the camera only on `localhost` or an https page, so a real deployment needs https.
+- Checked: the decoder reads a real ticket code from pixels (unit test), the repeat rule (unit test), and a run in the
+  browser with a simulated camera stream showing real ticket QR images (admit, "already used" once, second ticket admitted;
+  the server recorded 2 admitted and 1 refused although the first ticket stayed in view for 6 seconds; stopping the camera
+  releases it). Not checked: a real phone or laptop camera, low light, a cracked screen or a QR shown on another phone.
