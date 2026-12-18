@@ -32,6 +32,8 @@ password hashing, lockout and roles. It issues its own tokens:
 
 - The database stores only a hash of each refresh token. Each refresh replaces the old
   token with a new one; a token that is used twice revokes all of that user's tokens.
+- Logging out is `DELETE /api/auth/refresh`. It sits on the refresh path because the browser
+  sends the cookie to that path only. It revokes the token and clears the cookie.
 - The access token carries the user's id and roles. Other modules read the user id from
   it and never call Identity to check a token.
 - The signing key comes from configuration (user secrets in development), never from

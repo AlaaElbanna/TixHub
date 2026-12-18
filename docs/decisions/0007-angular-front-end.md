@@ -24,6 +24,11 @@ During development the Angular dev server forwards API calls through a proxy, so
 front end and the API share one origin and the refresh-token cookie (decision 0006)
 works without cross-origin settings.
 
+Every API path starts with `/api`, and no screen path does. Without that split, a screen
+such as `/admin/users` and an API path such as `/admin/users` look the same to the
+server: opening the screen's address, or reloading it, reached the API and showed a 401.
+`/health` stays outside `/api` because it is for the people and tools that run the system.
+
 ## Consequences
 
 - Angular 22 differs from the versions the team uses at work; new concepts are explained
